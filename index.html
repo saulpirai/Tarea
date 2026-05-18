@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+ <style>
+    body{
+        background-color: black;
+    }
+    h1{
+        color: darkgoldenrod;
+    }
+    .datos{
+        color: blueviolet;
+    }
+    button{
+        color: black;
+        border-color: blue;
+        background-color: coral;
+    }
+    p{
+        color: gold;
+    }
+ </style>
+<body>
+    <h1>Pagina de temperartura</h1>
+    <label class="datos">Temperatura constante del entorno</label>
+    <input type="text" id="Ts"><br><br>
+
+    <label class="datos">Temperatura inicial del objeto</label>
+    <input type="text" id="To"><br><br>
+
+    <label class="datos">Constante de enfriamiento</label>
+    <input type="text" id="k"><br><br>
+
+    <label class="datos">Tiempo transcurrido</label>
+    <input type="text" id="t"><br><br>
+    
+    <button type="submit" onclick="temp()">Calcular la temperatura que tiene</button>
+
+    <p id="resultado0"></p><br>
+    <p id="resultado"></p><br>
+
+    <h1>Pagina de combinatoria</h1>
+    <label class="datos">Cuantos elementos tienes en total</label>
+    <input type="text" id="n"><br><br>
+    <label class="datos">Cuantos elementos quieres tener</label>
+    <input type="text" id="r"><br><br>
+
+    <button type="submit" onclick="factorial()">Calcular las combinaciones que tiene</button>
+
+    <p id="resultado1.1"></p><br>
+    <p id="resultado1"></p><br>
+    <p id="resultado2"></p><br>
+    <p id="resultado3"></p><br>
+    <p id="masdato"></p><br>
+    <p id="resultado4"></p><br>
+    <script>
+        function  temp(){
+            let Ts = parseInt( document.getElementById("Ts").value);
+            let To = parseInt( document.getElementById("To").value);
+            let k = parseInt( document.getElementById("k").value);
+            let t = parseInt( document.getElementById("t").value);
+
+            let T= Ts+(To-Ts)* Math.exp(-k*t)
+            document.getElementById("resultado0").textContent =
+        "La formula de la temperatura es de T= Ts+(To-Ts)* e^(-k*t)"
+             document.getElementById("resultado").textContent =
+        "La temperatura después de " + t + " horas es: " + Math.round(T) + " °F";
+          } 
+    </script>
+    <script>
+        function  factorial(){
+            let n = parseInt( document.getElementById("n").value);
+            let r = parseInt( document.getElementById("r").value);
+            let s = n-r
+            let f=1
+            let g=1
+            let h=1
+            for (let i=1;i<=n;i++)
+            {
+            f=f*i;
+            }
+            for (let j=1;j<=r;j++)
+            {
+            g=g*j;
+            }
+            for (let k=1;k<=s;k++)
+            {
+            h=h*k;
+            }
+            let c = f/(g*h)
+            document.getElementById("resultado1.1").textContent = "La formula de la combinatoria es de: C= n!/(r!*(n-r)!)"
+            document.getElementById("resultado1").textContent = "n! ="+n+"! ="+f
+            document.getElementById("resultado2").textContent = "r! ="+r+"! ="+g
+            document.getElementById("resultado3").textContent = "(n-r)! ="+"("+n+"-"+r+")! ="+s+"! ="+h
+            document.getElementById("masdato").textContent = "C ="+ f+" /(" +g+" *"+h+")"
+            document.getElementById("resultado4").textContent = "El resultado de la combinatoria de C = "+ c
+        }
+    </script>
+</body>
+</html>
